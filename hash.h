@@ -60,5 +60,6 @@ class HashTable {
     /******************************************
     * Private function declarations go here! *
     ******************************************/
+    void insertHelper(Person person);
 };
 #endif
