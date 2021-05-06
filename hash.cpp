@@ -27,7 +27,21 @@ HashTable::~HashTable() {
 }
 
 bool HashTable::insert(Person person) {
-    insertHelper(person);
+    int l = 0;
+    int index = 0;
+    if (m_currentProb == LINEAR) { // linear case
+        while (m_table[(m_hash(person.key()) + l) % m_capacity].key() != "") {
+            l++;
+        }
+        index = (m_hash(person.key()) + l) % m_capacity;
+    } else { // quadratic case
+        while (m_table[((m_hash(person.key()) % tableSize()) + l * l) % m_capacity].key() != "") {
+            l++;
+        }
+        index = ((m_hash(person.key()) % tableSize()) + l * l) % m_capacity;
+    }
+    m_table[index] = person;
+    m_size++;
 
     // check for criteria to change probing policy
     if (lambda() > 0.5) {
@@ -41,25 +55,6 @@ bool HashTable::insert(Person person) {
     // fns returns true if scucessfuly inserted
     // check for duplicate objects
 
-}
-
-void HashTable::insertHelper(Person person) {
-    int i = 0;
-    int index = 0;
-    if (m_currentProb == LINEAR) { // linear case
-
-        while (m_table[(m_hash(person.key()) + i) % m_capacity].key() != "") {
-            i++;
-        }
-        index = (m_hash(person.key()) + i) % m_capacity;
-    } else { // quadratic case
-        while (m_table[((m_hash(person.key()) % tableSize()) + i * i) % m_capacity].key() != "") {
-            i++;
-        }
-        index = ((m_hash(person.key()) % tableSize()) + i * i) % m_capacity;
-    }
-    m_table[index] = person;
-    m_size++;
 }
 
 bool HashTable::remove(Person person) {
@@ -76,33 +71,43 @@ bool HashTable::remove(Person person) {
     if (deletedRatio() > 0.25) {
         if (m_currentProb == LINEAR) {
             setProbingPolicy(QUADRATIC);
-            m_numDeleted = 0;
         } else {
             setProbingPolicy(LINEAR);
-            m_numDeleted = 0;
         }
     }
 }
 
 void HashTable::setProbingPolicy(probing prob) {
-    HashTable newTable(findNextPrime(4 * (int)(m_size - m_numDeleted)), m_hash);
-    newTable.m_currentProb = prob;
-
-    for (int i = 0; i < m_capacity; ++i) {
-        if (m_table[i].key() != DELETEDKEY && m_table[i].key() != "")
-            newTable.insertHelper(m_table[i]); // implement an insert helper
-    }
-
-    delete [] m_table;
-
-    // deallocated old memory
-    m_capacity = newTable.m_capacity;
-    m_size = newTable.m_size;
-    // address deleted m_numdeleted...
-    m_hash = newTable.m_hash;
-    m_table = newTable.m_table;
+    int newCapacity = findNextPrime(4 * (int) (m_size - m_numDeleted));
+    Person *newTable = new Person[newCapacity];
     m_currentProb = prob;
 
+    for (int i = 0; i < m_capacity; ++i) {
+        if (m_table[i].key() != DELETEDKEY) {
+            Person person = m_table[i]; // implement an insert helper
+
+            int l = 0;
+            int index = 0;
+            if (m_currentProb == LINEAR) { // linear case
+                while (newTable[(m_hash(person.key()) + l) % newCapacity].key() != "") {
+                    l++;
+                }
+                index = (m_hash(person.key()) + l) % newCapacity;
+            } else { // quadratic case
+                while (newTable[((m_hash(person.key()) % newCapacity) + l * l) % newCapacity].key() != "") {
+                    l++;
+                }
+                index = ((m_hash(person.key()) % newCapacity) + l * l) % newCapacity;
+            }
+            newTable[index] = person;
+        } else {
+            m_size--;
+        }
+    }
+    delete [] m_table;
+    m_capacity = newCapacity;
+    m_numDeleted = 0;
+    m_table = newTable;
 }
 
 float HashTable::lambda() const {

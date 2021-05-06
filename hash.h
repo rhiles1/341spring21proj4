@@ -57,9 +57,5 @@ class HashTable {
     // Returns the smallest prime number greater than current
     int findNextPrime(int current);
 
-    /******************************************
-    * Private function declarations go here! *
-    ******************************************/
-    void insertHelper(Person person);
 };
 #endif
