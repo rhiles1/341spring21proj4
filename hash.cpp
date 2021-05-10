@@ -23,7 +23,7 @@ HashTable::HashTable(unsigned size, hash_fn hash) {
 }
 
 HashTable::~HashTable() {
-    delete [] m_table;
+    delete[] m_table;
 }
 
 bool HashTable::insert(Person person) {
@@ -104,7 +104,7 @@ void HashTable::setProbingPolicy(probing prob) {
             m_size--;
         }
     }
-    delete [] m_table;
+    delete[] m_table;
     m_capacity = newCapacity;
     m_numDeleted = 0;
     m_table = newTable;
