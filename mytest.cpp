@@ -81,7 +81,7 @@ public:
             aTable.insert(Person("Rob", temp));
         }
         if (aTable.m_currentProb == temp)
-            throw underflow_error(""); // probing shoudld've changed
+            throw underflow_error(""); // probing should've changed
         else
             return true;
     }

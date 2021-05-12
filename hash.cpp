@@ -31,6 +31,8 @@ bool HashTable::insert(Person person) {
     int index = 0;
     if (m_currentProb == LINEAR) { // linear case
         while (m_table[(m_hash(person.key()) + l) % m_capacity].key() != "") {
+            if (m_table[(m_hash(person.key()) + l) % m_capacity].serial() == person.serial())
+                throw overflow_error("Can't insert duplicates! ");
             l++;
         }
         index = (m_hash(person.key()) + l) % m_capacity;
