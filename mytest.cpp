@@ -1,3 +1,4 @@
+// compiled on GL using: g++ -Wall -o mytest mytest.cpp hash.cpp person.cpp
 // CMSC 341 - Spring 2021 - Project 4
 // driver.cpp
 // Simple driver program for use with HashTable class
@@ -36,7 +37,6 @@ public:
 
         for (int i = 0; i < 50; ++i) {
             int l = 0;
-            int index = 0;
             while (aTable.m_table[(aTable.m_hash(tempCopy[i].key()) + l) % aTable.m_capacity].serial() !=
                    tempCopy[i].serial()) {
                 l++;
@@ -221,5 +221,3 @@ unsigned int hashCode(const string str) {
         val = val * thirtyThree + str[i];
     return val;
 }
-
-// TODO: add compiling command to top
