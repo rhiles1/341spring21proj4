@@ -58,7 +58,6 @@ public:
 
         for (int i = 0; i < 50; ++i) {
             int l = 0;
-            int index = 0;
             while (aTable.m_table[((aTable.m_hash(tempCopy[i].key()) % aTable.tableSize()) + l * l) % aTable.m_capacity].serial() != tempCopy[i].serial()) {
                 l++;
             }
@@ -169,7 +168,7 @@ int main() {
             Tester test1;
             if (test1.TestLinearProbing()) cout << "passed" << endl;
             else cout << "failed" << endl;
-        } catch (underflow_error e) {
+        } catch (const underflow_error e) {
             cout << "failed" << endl;
         }
     }
@@ -178,7 +177,7 @@ int main() {
             Tester test1;
             if (test1.TestQuadraticProbing()) cout << "passed" << endl;
             else cout << "failed" << endl;
-        } catch (underflow_error e) {
+        } catch (const underflow_error e) {
             cout << "failed" << endl;
         }
     }
@@ -187,7 +186,7 @@ int main() {
             Tester test1;
             if (test1.TestRehashInsertion()) cout << "passed" << endl;
             else cout << "failed" << endl;
-        } catch (underflow_error e) {
+        } catch (const underflow_error e) {
             cout << "failed" << endl;
         }
     }
@@ -196,7 +195,7 @@ int main() {
             Tester test1;
             if (test1.TestRehashRemoval()) cout << "passed" << endl;
             else cout << "failed" << endl;
-        } catch (underflow_error e) {
+        } catch (const underflow_error e) {
             cout << "failed" << endl;
         }
     }
@@ -205,7 +204,7 @@ int main() {
             Tester test1;
             if (test1.TestProbe()) cout << "passed" << endl;
             else cout << "failed" << endl;
-        } catch (underflow_error e) {
+        } catch (const underflow_error e) {
             cout << "failed" << endl;
         }
     }
@@ -217,7 +216,7 @@ int main() {
 unsigned int hashCode(const string str) {
     unsigned int val = 0;
     const unsigned int thirtyThree = 33;  // magic number from textbook
-    for (int i = 0; i < str.length(); i++)
+    for (unsigned i = 0; i < str.length(); i++)
         val = val * thirtyThree + str[i];
     return val;
 }

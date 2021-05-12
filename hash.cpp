@@ -54,7 +54,7 @@ bool HashTable::insert(Person person) {
     // if so we rehash, chang esize, change probing pocly, and reitinalzied variables to appripriate values
     // fns returns true if scucessfuly inserted
     // check for duplicate objects
-
+    return true;
 }
 
 bool HashTable::remove(Person person) {
@@ -75,6 +75,7 @@ bool HashTable::remove(Person person) {
             setProbingPolicy(LINEAR);
         }
     }
+    return true;
 }
 
 void HashTable::setProbingPolicy(probing prob) {
