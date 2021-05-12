@@ -43,16 +43,15 @@ bool HashTable::insert(Person person) {
     m_table[index] = person;
     m_size++;
 
-    // check for criteria to change probing policy
-    if (lambda() > 0.5) {
+    if (lambda() > 0.5) { // check for criteria to change probing policy
         if (m_currentProb == LINEAR) {
             setProbingPolicy(QUADRATIC);
         } else {
             setProbingPolicy(LINEAR);
         }
     }
-    // if so we rehash, chang esize, change probing pocly, and reitinalzied variables to appripriate values
-    // fns returns true if scucessfuly inserted
+    // if so we rehash, change size, change probing policy, and re initialize variables to appropriate values
+    // fns returns true if successfully inserted
     // check for duplicate objects
     return true;
 }
@@ -67,8 +66,7 @@ bool HashTable::remove(Person person) {
         }
     }
 
-    // check to rehash
-    if (deletedRatio() > 0.25) {
+    if (deletedRatio() > 0.25) { // check to rehash
         if (m_currentProb == LINEAR) {
             setProbingPolicy(QUADRATIC);
         } else {
