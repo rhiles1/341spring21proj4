@@ -168,7 +168,7 @@ int main() {
             Tester test1;
             if (test1.TestLinearProbing()) cout << "passed" << endl;
             else cout << "failed" << endl;
-        } catch (const underflow_error e) {
+        } catch (const underflow_error & e) {
             cout << "failed" << endl;
         }
     }
@@ -177,7 +177,7 @@ int main() {
             Tester test1;
             if (test1.TestQuadraticProbing()) cout << "passed" << endl;
             else cout << "failed" << endl;
-        } catch (const underflow_error e) {
+        } catch (const underflow_error & e) {
             cout << "failed" << endl;
         }
     }
@@ -186,7 +186,7 @@ int main() {
             Tester test1;
             if (test1.TestRehashInsertion()) cout << "passed" << endl;
             else cout << "failed" << endl;
-        } catch (const underflow_error e) {
+        } catch (const underflow_error & e) {
             cout << "failed" << endl;
         }
     }
@@ -195,7 +195,7 @@ int main() {
             Tester test1;
             if (test1.TestRehashRemoval()) cout << "passed" << endl;
             else cout << "failed" << endl;
-        } catch (const underflow_error e) {
+        } catch (const underflow_error & e) {
             cout << "failed" << endl;
         }
     }
@@ -204,7 +204,7 @@ int main() {
             Tester test1;
             if (test1.TestProbe()) cout << "passed" << endl;
             else cout << "failed" << endl;
-        } catch (const underflow_error e) {
+        } catch (const underflow_error & e) {
             cout << "failed" << endl;
         }
     }

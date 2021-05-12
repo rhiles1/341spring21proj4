@@ -58,7 +58,7 @@ bool HashTable::insert(Person person) {
 }
 
 bool HashTable::remove(Person person) {
-    for (int i = 0; i < m_capacity; ++i) {
+    for (unsigned i = 0; i < m_capacity; ++i) {
         if (m_table[i].key() == person.key() && m_table[i].serial() == person.serial()) {
             m_table[i] = DELETED;
             m_table[i].setKey(DELETEDKEY);
@@ -83,7 +83,7 @@ void HashTable::setProbingPolicy(probing prob) {
     Person *newTable = new Person[newCapacity];
     m_currentProb = prob;
 
-    for (int i = 0; i < m_capacity; ++i) {
+    for (unsigned i = 0; i < m_capacity; ++i) {
         if (m_table[i].key() != DELETEDKEY) {
             Person person = m_table[i]; // implement an insert helper
 
@@ -120,7 +120,7 @@ float HashTable::deletedRatio() const {
 }
 
 void HashTable::dump() const {
-    for (int i = 0; i < m_capacity; i++) {
+    for (unsigned i = 0; i < m_capacity; i++) {
         cout << "[" << i << "] : " << m_table[i] << endl;
     }
 }
