@@ -222,30 +222,4 @@ unsigned int hashCode(const string str) {
     return val;
 }
 
-/* Insertion
- * There is some non-colliding data points in the hash table.
- * Insert multiple non-colliding keys.
- * Check whether they are inserted in the correct bucket (correct index).
- * Check whether the data size changes correctly.
-*/
-
-
-
-/*
-Test the remove operation in the hash table.
-*/
-/*
-Test linear probing is working correctly after insertions and removals.
-*/
-/*
-Test quadratic probing is working correctly after insertions and removals.
-*/
-/*
-Test the rehashing is triggered after insertions and removals.
-*/
-/*
-Test changing the probing method triggers a rehash.
-*/
-
-
-
+// TODO: add compiling command to top

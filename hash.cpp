@@ -153,7 +153,3 @@ int HashTable::findNextPrime(int current) {
     //if a user tries to go over MAXPRIME
     return MAXPRIME;
 }
-
-
-
-// probably need to refefactor bc im getting stuck in a loop bc of lmabda
